@@ -1,0 +1,14 @@
+{
+  "name": "trade-report-publisher",
+  "version": "1.0.0",
+  "description": "AutoTrader report publisher — anchors daily reports on Arweave, Base, MOAC, and SWTC",
+  "type": "commonjs",
+  "scripts": {
+    "publish": "node scripts/publish_swtc.js"
+  },
+  "dependencies": {
+    "@swtc/lib": "^3.0.0",
+    "dotenv": "^16.0.0",
+    "minimist": "^1.2.8"
+  }
+}

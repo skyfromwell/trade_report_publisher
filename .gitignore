@@ -1,0 +1,7 @@
+.env
+arweave-wallet.json
+node_modules/
+reports/
+__pycache__/
+*.pyc
+*.pyo

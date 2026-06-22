@@ -1,0 +1,92 @@
+name: AutoTrader — Daily Report Publisher
+
+on:
+  # Runs after your screener workflow completes
+  workflow_run:
+    workflows: ["AutoTrader — Daily Screener"]
+    types: [completed]
+
+  # Or run on a schedule directly (after screener has run)
+  schedule:
+    - cron: "30 22 * * 1-5"   # 10:30 PM UTC Mon-Fri (adjust to after screener)
+
+  workflow_dispatch:
+    inputs:
+      report_date:
+        description: "Report date (YYYY-MM-DD)"
+        required: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name != 'workflow_run' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python dependencies
+        run: |
+          pip install web3 arweave-python-client requests python-dotenv pandas
+
+      - name: Install Node.js dependencies
+        working-directory: ./trade-report-publisher
+        run: |
+          npm install @swtc/lib dotenv minimist
+
+      - name: Download screener artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: screener-output
+          path: reports/
+
+      - name: Set report date
+        id: date
+        run: |
+          DATE="${{ github.event.inputs.report_date }}"
+          if [ -z "$DATE" ]; then
+            DATE=$(date -u +%Y-%m-%d)
+          fi
+          echo "date=$DATE" >> $GITHUB_OUTPUT
+          echo "Report date: $DATE"
+
+      - name: Write Arweave wallet
+        run: echo '${{ secrets.ARWEAVE_WALLET_JSON }}' > arweave-wallet.json
+
+      - name: Publish to all chains
+        working-directory: ./trade-report-publisher
+        env:
+          EVM_PRIVATE_KEY:          ${{ secrets.EVM_PRIVATE_KEY }}
+          BASE_RPC_URL:             ${{ secrets.BASE_RPC_URL }}
+          BASE_CONTRACT_ADDRESS:    ${{ secrets.BASE_CONTRACT_ADDRESS }}
+          MOAC_RPC_URL:             ${{ secrets.MOAC_RPC_URL }}
+          MOAC_CONTRACT_ADDRESS:    ${{ secrets.MOAC_CONTRACT_ADDRESS }}
+          MOAC_CHAIN_ID:            ${{ secrets.MOAC_CHAIN_ID }}
+          MOAC_USE_RAW_RPC:         ${{ secrets.MOAC_USE_RAW_RPC }}
+          ARWEAVE_WALLET_PATH:      ../arweave-wallet.json
+          SWTC_SERVER:              ${{ secrets.SWTC_SERVER }}
+          SWTC_ADDRESS:             ${{ secrets.SWTC_ADDRESS }}
+          SWTC_SECRET:              ${{ secrets.SWTC_SECRET }}
+          TELEGRAM_BOT_TOKEN:       ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID:         ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python scripts/run_publisher.py \
+            --pdf ../reports/${{ steps.date.outputs.date }}.pdf \
+            --csv ../reports/${{ steps.date.outputs.date }}.csv \
+            --date ${{ steps.date.outputs.date }}
+
+      - name: Upload manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-manifest-${{ steps.date.outputs.date }}
+          path: reports/${{ steps.date.outputs.date }}-full-manifest.json

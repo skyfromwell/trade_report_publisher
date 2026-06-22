@@ -1,0 +1,116 @@
+[
+  {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true,  "internalType": "uint256", "name": "reportId",      "type": "uint256" },
+      { "indexed": false, "internalType": "string",  "name": "reportDate",    "type": "string"  },
+      { "indexed": false, "internalType": "uint256", "name": "selectedCount", "type": "uint256" },
+      { "indexed": false, "internalType": "string",  "name": "reportHash",    "type": "string"  },
+      { "indexed": false, "internalType": "string",  "name": "arweaveCid",    "type": "string"  }
+    ],
+    "name": "ReportPublished",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      { "internalType": "string",  "name": "reportDate",      "type": "string"  },
+      { "internalType": "uint256", "name": "universeScanned", "type": "uint256" },
+      { "internalType": "uint256", "name": "selectedCount",   "type": "uint256" },
+      { "internalType": "string",  "name": "topPicks",        "type": "string"  },
+      { "internalType": "string",  "name": "reportHash",      "type": "string"  },
+      { "internalType": "string",  "name": "arweaveCid",      "type": "string"  }
+    ],
+    "name": "publishReport",
+    "outputs": [{ "internalType": "uint256", "name": "reportId", "type": "uint256" }],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "uint256", "name": "reportId", "type": "uint256" }],
+    "name": "getReport",
+    "outputs": [
+      {
+        "components": [
+          { "internalType": "uint256", "name": "timestamp",       "type": "uint256" },
+          { "internalType": "string",  "name": "reportDate",      "type": "string"  },
+          { "internalType": "uint256", "name": "universeScanned", "type": "uint256" },
+          { "internalType": "uint256", "name": "selectedCount",   "type": "uint256" },
+          { "internalType": "string",  "name": "topPicks",        "type": "string"  },
+          { "internalType": "string",  "name": "reportHash",      "type": "string"  },
+          { "internalType": "string",  "name": "arweaveCid",      "type": "string"  },
+          { "internalType": "address", "name": "submittedBy",     "type": "address" }
+        ],
+        "internalType": "struct ReportRegistry.Report",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "string", "name": "reportDate", "type": "string" }],
+    "name": "getReportByDate",
+    "outputs": [
+      {
+        "components": [
+          { "internalType": "uint256", "name": "timestamp",       "type": "uint256" },
+          { "internalType": "string",  "name": "reportDate",      "type": "string"  },
+          { "internalType": "uint256", "name": "universeScanned", "type": "uint256" },
+          { "internalType": "uint256", "name": "selectedCount",   "type": "uint256" },
+          { "internalType": "string",  "name": "topPicks",        "type": "string"  },
+          { "internalType": "string",  "name": "reportHash",      "type": "string"  },
+          { "internalType": "string",  "name": "arweaveCid",      "type": "string"  },
+          { "internalType": "address", "name": "submittedBy",     "type": "address" }
+        ],
+        "internalType": "struct ReportRegistry.Report",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getLatestReport",
+    "outputs": [
+      {
+        "components": [
+          { "internalType": "uint256", "name": "timestamp",       "type": "uint256" },
+          { "internalType": "string",  "name": "reportDate",      "type": "string"  },
+          { "internalType": "uint256", "name": "universeScanned", "type": "uint256" },
+          { "internalType": "uint256", "name": "selectedCount",   "type": "uint256" },
+          { "internalType": "string",  "name": "topPicks",        "type": "string"  },
+          { "internalType": "string",  "name": "reportHash",      "type": "string"  },
+          { "internalType": "string",  "name": "arweaveCid",      "type": "string"  },
+          { "internalType": "address", "name": "submittedBy",     "type": "address" }
+        ],
+        "internalType": "struct ReportRegistry.Report",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "owner",
+    "outputs": [{ "internalType": "address", "name": "", "type": "address" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "reportCount",
+    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]
